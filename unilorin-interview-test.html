@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Educational Management Interview Test – University of Ilorin</title>
+<style>
+  body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#006633,#00a859);
+    padding:20px;
+  }
+  .container{
+    max-width:800px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+  }
+  .header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    justify-content:center;
+  }
+  .logo{width:70px;}
+  h1{color:#006633;margin:0;}
+  h2{color:#00a859;margin:5px 0 15px;font-size:18px;text-align:center;}
+  .timer{
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+    color:#b30000;
+    background:#fdecea;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:15px;
+  }
+  .progress{background:#e0e0e0;border-radius:10px;overflow:hidden;height:15px;margin-bottom:15px;}
+  .progress-bar{height:100%;width:0%;background:linear-gradient(135deg,#006633,#00a859);transition:width .3s;}
+  .question{background:#f1fdf6;padding:20px;border-radius:12px;border-left:8px solid #006633;}
+  .question p{font-weight:bold;color:#004d26;}
+  label{display:block;margin:10px 0;padding:10px;border-radius:8px;border:1px solid #ccc;cursor:pointer;}
+  label.answered{background:#e8f5e9;border-color:#006633;}
+  .nav{display:flex;justify-content:space-between;margin-top:20px;}
+  button{padding:12px 22px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;color:#fff;background:linear-gradient(135deg,#006633,#00a859);}
+  button.submit{width:100%;margin-top:25px;background:linear-gradient(135deg,#0d47a1,#1976d2);}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Candidate Bio -->
+  <form id="bioForm" style="margin-bottom:20px">
+    <h2>Candidate Information</h2>
+    <label>Full Name:<br><input type="text" id="name" required></label><br>
+    <label>Email:<br><input type="email" id="email" required></label><br>
+    <label>Department:<br><input type="text" id="dept" required></label><br>
+    <button type="button" onclick="startTest()">Start Test</button>
+  </form>
+
+  <!-- Test Area -->
+  <div id="testArea" style="display:none">
+    <div class="header">
+      <img src="https://upload.wikimedia.org/wikipedia/en/6/6e/University_of_Ilorin_logo.png" class="logo" alt="Unilorin Logo">
+      <h1>Educational Management Interview Test</h1>
+    </div>
+    <h2>University of Ilorin</h2>
+
+    <div class="timer" id="timer">20:00</div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="question" id="questionBox"></div>
+
+    <div class="nav">
+      <button type="button" onclick="prevQ()">Back</button>
+      <button type="button" onclick="nextQ()">Next</button>
+    </div>
+
+    <button class="submit" type="button" onclick="submitTest()">Submit Test</button>
+  </div>
+</div>
+
+<script>
+// ================= START TEST FUNCTION (FIXED ERROR) =================
+let timerInterval;
+let time = 20 * 60;
+
+function startTest(){
+  document.getElementById('bioForm').style.display='none';
+  document.getElementById('testArea').style.display='block';
+  loadQ();
+  startTimer();
+}
+
+function startTimer(){
+  const timer=document.getElementById('timer');
+  timerInterval = setInterval(()=>{
+    let m=Math.floor(time/60);
+    let s=time%60;
+    s=s<10?'0'+s:s;
+    timer.textContent=`${m}:${s}`;
+    if(time--<=0){
+      clearInterval(timerInterval);
+      submitTest();
+    }
+  },1000);
+}
+
+// ================= QUESTIONS =================
+const questions = [
+  /* ================= EDUCATIONAL MANAGEMENT (30) ================= */
+  {q:"Educational management is primarily concerned with the effective utilization of what in schools?",options:["Human and material resources","Students only","School buildings","Government policies"],a:0},
+  {q:"Which management function involves setting school goals and objectives?",options:["Planning","Organising","Directing","Controlling"],a:0},
+  {q:"Who is the chief administrative officer of a secondary school in Nigeria?",options:["Principal","Vice Principal","Head of Department","Bursar"],a:0},
+  {q:"Which leadership style encourages teachers' participation in decision-making?",options:["Democratic","Autocratic","Laissez-faire","Bureaucratic"],a:0},
+  {q:"What body regulates universities in Nigeria?",options:["National Universities Commission","WAEC","NECO","NUPEB"],a:0},
+  {q:"School supervision is mainly aimed at improving what?",options:["Teaching and learning","School buildings","Student enrolment","Finance"],a:0},
+  {q:"Which document guides daily school activities?",options:["School timetable","Lesson note","Scheme of work","Syllabus"],a:0},
+  {q:"The process of assigning duties to staff is known as?",options:["Delegation","Coordination","Supervision","Evaluation"],a:0},
+  {q:"Which principle of management emphasizes unity of command?",options:["Fayol’s principle","Maslow’s theory","Herzberg’s theory","McGregor’s theory"],a:0},
+  {q:"Internal efficiency in schools refers to?",options:["Optimal use of resources to achieve goals","External examination results","Community participation","School funding"],a:0},
+  {q:"Which record shows daily student attendance?",options:["Attendance register","Log book","Inventory","Admission register"],a:0},
+  {q:"School discipline is best maintained through?",options:["Preventive measures","Punishment only","Suspension","Expulsion"],a:0},
+  {q:"Which body manages day-to-day school administration?",options:["School management","PTA","School board","Community"],a:0},
+  {q:"The main aim of education supervision is to?",options:["Improve instruction","Inspect teachers","Punish teachers","Control students"],a:0},
+  {q:"A democratic school head encourages?",options:["Staff participation","Absolute control","Rigid rules","Fear"],a:0},
+  {q:"Which document contains school rules and regulations?",options:["School handbook","Diary","Timetable","Inventory"],a:0},
+  {q:"Which factor most influences teachers’ job performance?",options:["Motivation","School size","Location","Student population"],a:0},
+  {q:"The head of department reports directly to the?",options:["Principal","Vice Principal","Registrar","Bursar"],a:0},
+  {q:"Which committee assists school management in decision-making?",options:["Staff committee","Examination body","Ministry","Community"],a:0},
+  {q:"School finance is best described as?",options:["Management of school funds","Payment of salaries","Government grants","Fees collection"],a:0},
+  {q:"Which leadership theory focuses on behaviour?",options:["Behavioural theory","Trait theory","Contingency theory","Scientific theory"],a:0},
+  {q:"Which document records visitors to the school?",options:["Visitors’ book","Log book","Inventory","Attendance register"],a:0},
+  {q:"Instructional supervision focuses on?",options:["Classroom teaching","School buildings","Student discipline","Finance"],a:0},
+  {q:"The process of comparing outcomes with goals is?",options:["Evaluation","Planning","Organising","Staffing"],a:0},
+  {q:"Which authority appoints principals in public schools?",options:["Teaching Service Commission","PTA","NUC","School board"],a:0},
+  {q:"School records are important because they?",options:["Aid decision-making","Waste time","Increase workload","Reduce teaching"],a:0},
+  {q:"The best way to resolve conflict in schools is through?",options:["Dialogue","Punishment","Suspension","Transfer"],a:0},
+  {q:"Which management function ensures work is done as planned?",options:["Controlling","Planning","Organising","Directing"],a:0},
+  {q:"Effective communication in schools leads to?",options:["Goal achievement","Confusion","Conflict","Delay"],a:0},
+  {q:"The school timetable is prepared mainly to?",options:["Ensure efficient use of time","Punish teachers","Control students","Reduce workload"],a:0},
+
+  /* ================= COMPUTER-BASED ICT (20) ================= */
+  {q:"Which shortcut saves a document in MS Word?",options:["Ctrl + S","Ctrl + P","Ctrl + N","Ctrl + Z"],a:0},
+  {q:"Which feature is used to check spelling in Word?",options:["Spell Check","WordArt","Track Changes","Mail Merge"],a:0},
+  {q:"Which tab is used to insert tables in Word?",options:["Insert","Home","Review","Layout"],a:0},
+  {q:"Which key starts a slide show from the beginning in PowerPoint?",options:["F5","F2","F7","Esc"],a:0},
+  {q:"Which view allows editing of slide content?",options:["Normal view","Slide sorter","Reading view","Outline view"],a:0},
+  {q:"Which option adds animation to objects in PowerPoint?",options:["Animations","Transitions","Design","Review"],a:0},
+  {q:"Which symbol begins a formula in Excel?",options:["=","+","-","*"],a:0},
+  {q:"Which Excel function calculates average?",options:["AVERAGE","SUM","COUNT","MAX"],a:0},
+  {q:"Which Excel function finds the highest value?",options:["MAX","MIN","SUM","IF"],a:0},
+  {q:"Which Excel function adds values?",options:["SUM","COUNT","AVERAGE","IF"],a:0},
+  {q:"What is a worksheet in Excel?",options:["A spreadsheet","A chart","A database","A slide"],a:0},
+  {q:"Which chart best represents comparison?",options:["Bar chart","Pie chart","Line graph","Area chart"],a:0},
+  {q:"Which shortcut copies selected text?",options:["Ctrl + C","Ctrl + V","Ctrl + X","Ctrl + A"],a:0},
+  {q:"Which shortcut pastes copied content?",options:["Ctrl + V","Ctrl + C","Ctrl + Z","Ctrl + P"],a:0},
+  {q:"Which file extension is for Word documents?",options:[".docx",".pptx",".xlsx",".pdf"],a:0},
+  {q:"Which file extension is for PowerPoint?",options:[".pptx",".docx",".xlsx",".jpg"],a:0},
+  {q:"Which file extension is for Excel?",options:[".xlsx",".docx",".pptx",".txt"],a:0},
+  {q:"Which tool is used to sort data in Excel?",options:["Sort","Filter","Freeze","Protect"],a:0},
+  {q:"Which Excel feature restricts data entry?",options:["Data Validation","Conditional Formatting","Filter","Freeze Pane"],a:0},
+  {q:"Which PowerPoint feature controls slide timing?",options:["Transitions","Animations","Design","View"],a:0}
+];
+
+// ================= TEST LOGIC =================
+let current=0;
+let answers={};
+
+function loadQ(){
+  const q=questions[current];
+  let html=`<p>Question ${current+1} of ${questions.length}</p><p>${q.q}</p>`;
+  q.options.forEach((op,i)=>{
+    const sel=answers[current]===i?'checked':'';
+    const cls=answers[current]===i?'answered':'';
+    html+=`<label class="${cls}"><input type="radio" name="opt" ${sel} onclick="answers[${current}]=${i};loadQ();"> ${op}</label>`;
+  });
+  document.getElementById('questionBox').innerHTML=html;
+  document.getElementById('progressBar').style.width=((current+1)/questions.length*100)+'%';
+}
+
+function nextQ(){ if(current<questions.length-1){ current++; loadQ(); }}
+function prevQ(){ if(current>0){ current--; loadQ(); }}
+
+function submitTest(){
+  clearInterval(timerInterval);
+  let score=0;
+  questions.forEach((q,i)=>{ if(answers[i]===q.a) score++; });
+  const pass = score >= Math.ceil(questions.length*0.5) ? 'PASS' : 'FAIL';
+  alert(`Test Completed!\nScore: ${score}/${questions.length}\nResult: ${pass}`);
+}
+</script>
+</body>
+</html>
